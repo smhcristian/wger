@@ -90,8 +90,13 @@ class WorkoutLog(models.Model):
         Exercise,
         verbose_name=_('Exercise'),
         on_delete=models.CASCADE,
+        null=True,
+        blank=True,
     )
-
+    custom_namame = models.CharField(
+        max_length=100,
+        verbose_name=_('Custom name'), null=True,
+        blank=True,)
     routine = models.ForeignKey(
         'Routine',
         verbose_name=_('Workout'),
